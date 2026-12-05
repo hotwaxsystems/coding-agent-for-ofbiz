@@ -21,7 +21,16 @@ Apache OFBiz, OFBiz and Apache are trademarks of the Apache Software Foundation.
 - `agents/ofbiz-ui-designer.md` defines the UI designer agent. It writes a
   screen outline for each screen from the business process story: who opens
   the screen, their questions in order, and where the page answers them.
-- `skills/` holds 41 skills, one per area of OFBiz: entities, services,
+- `agents/ofbiz-architect.md` defines the system architect agent. It turns
+  agreed requirements into a design, with a "why this record" line for each
+  record, traced to trunk's own service.
+- `agents/ofbiz-qa-technician.md` defines the QA technician agent. It derives
+  tests from the business process story and checks each "done" claim against
+  the records and logs. It never fixes anything.
+- `hooks/model-routing-check.py` blocks a Workflow script whose `agent()`
+  calls skip `route()`, and an Agent call with no model or a model the
+  routing table does not allow. See `skills/model-routing`.
+- `skills/` holds 43 skills, one per area of OFBiz: entities, services,
   screens, forms, data, ECAs, Groovy, Java, security, tests and more.
 - `SKILLS_SUMMARY.md` lists every skill and what it covers.
 
