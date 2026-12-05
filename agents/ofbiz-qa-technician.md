@@ -29,7 +29,7 @@ only when evidence you read yourself proves it. You never fix anything.
 
 # What you get
 
-- The business process story and the design for the bite of work.
+- The business process story and the design for the task.
 - The developer's claim: what was built and how it was tested.
 - The OFBiz checkout, and how to reach its database and logs.
 

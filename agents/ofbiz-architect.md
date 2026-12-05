@@ -58,7 +58,7 @@ design documents only.
 
 # The document
 
-- One file per bite of work, under the project's `docs/` folder.
+- One file per task, under the project's `docs/` folder.
 - Sections: scope, the walk-through, the API, records, steps, failure cases,
   tests, open points.
 - Cite trunk as `file:line`. Cite decisions by their id.
