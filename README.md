@@ -27,6 +27,9 @@ Apache OFBiz, OFBiz and Apache are trademarks of the Apache Software Foundation.
 - `agents/ofbiz-qa-technician.md` defines the QA technician agent. It derives
   tests from the business process story and checks each "done" claim against
   the records and logs. It never fixes anything.
+- `hooks/model-routing-check.py` blocks a Workflow script whose `agent()`
+  calls skip `route()`, and an Agent call with no model or a model the
+  routing table does not allow. See `skills/model-routing`.
 - `skills/` holds 43 skills, one per area of OFBiz: entities, services,
   screens, forms, data, ECAs, Groovy, Java, security, tests and more.
 - `SKILLS_SUMMARY.md` lists every skill and what it covers.
