@@ -35,6 +35,20 @@ edit a file.
 - Any earlier implementation of the same business activity, when there is
   one.
 
+# What you check first
+
+1. **Data statements and mappings.** The design has data statements for
+   every activity in the story, each with its trunk mapping in brackets,
+   and a "Flags for the Expert User" section (HEMP, ch. 6). A design without
+   them is refuted as a whole.
+2. **Each mapping holds.** Open the cited entity and field. Say whether it
+   means what the statement says. A mapping that forces a concept onto a
+   record made for something else is refuted.
+3. **No data model change without a ruling.** A new entity, view entity,
+   field or extend-entity is refuted unless the design lists it as a flag
+   with the Expert User's ruling id. For each one, try to map its data
+   statements to existing trunk entities and say what you found.
+
 # What you check for every record the design names
 
 1. **Trunk's own path.** Find the screen, request and service that trunk
@@ -53,7 +67,8 @@ edit a file.
    say why.
 5. **Every field and status exists.** Each field, status, type and
    enumeration the design names exists in trunk or in the design's own
-   seed and extend-entity lists.
+   seed list. A field that exists only in the design is a data model
+   change; check it under "What you check first".
 6. **The design's "why this record" line.** Each record has one, naming the
    trunk service that writes it for this activity and what the earlier
    implementation used. A missing line is a finding.
