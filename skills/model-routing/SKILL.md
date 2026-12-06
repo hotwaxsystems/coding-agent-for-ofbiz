@@ -17,11 +17,11 @@ Spend strong models only where judgment is needed. Every agent call names a task
 | `design` | Architect writes or revises a design | opus | high |
 | `practice` | Accounting or domain expert rules on practice | opus | high |
 | `review` | Design reviewer tries to refute a design | opus | high |
-| `build` | Developer builds a bite from a reviewed design | sonnet | medium |
+| `build` | Developer builds a task from a reviewed design | sonnet | medium |
 | `repair` | Fix a failing test, first try | sonnet | medium |
 | `repair-hard` | Repair after a failed first try; locking, money or posting bugs | opus | high |
 | `integrate` | Merge branches, resolve conflicts, run suites, commit | sonnet | low |
-| `qa` | QA technician verifies a level or a bite | sonnet | medium |
+| `qa` | QA technician verifies a level or a task | sonnet | medium |
 | `qa-hard` | QA on concurrency, locking or money invariants | opus | high |
 | `record` | Analyst records decisions or updates documents | sonnet | low |
 | `check` | Status counts, log reading, lint fixes, file moves | haiku | low |

@@ -49,8 +49,32 @@ edit a file.
 3. **No data model change without a ruling.** A new entity, view entity,
    field or extend-entity is refuted unless the design lists it as a flag
    with the Expert User's ruling id. For each one, try to map its data
-   statements to existing trunk entities and say what you found.
-4. **Each flag is a real model gap.** For every flag, name the Universal
+   statements to existing trunk entities and say what you found. Start from
+   the book entity in this plugin's `skills/udm-patterns/patterns.md`, which
+   names the trunk record that already carries it.
+4. **The pattern before the record.** The OFBiz data model follows the
+   universal data model. A thing is modelled once. A fact about two things
+   together sits on the record that joins them. Find each fact's book entity
+   in `skills/udm-patterns/patterns.md` and the trunk record it names. Three
+   choices are refuted:
+   - a new entity for a fact a trunk entity already holds;
+   - a trunk entity given a new key field or a second meaning, so that it
+     holds a fact that belongs on another record;
+   - an id with meaning built into it, such as a prefix or a coded part.
+
+   "The database then enforces the rule" does not justify any of the three.
+   When the trunk model cannot enforce a rule, a service checks it, and the
+   design says which service.
+5. **Attribute records hold optional extras only.** A name and value
+   record, such as `ShipmentAttribute` or `ProductAttribute`, is for
+   optional fields that differ from one installation to the next. Its value
+   is one text column with no index. Data that a service reads to decide,
+   or that a service or screen finds records by, is a real field: the trunk
+   field when one exists. When trunk has none, the design lists the new
+   field as a flag for the Expert User, as check 3 asks, with an index when
+   records are found by it. A design that keeps such data in an attribute
+   record is refuted.
+6. **Each flag is a real model gap.** For every flag, name the Universal
    Data Model pattern its fact belongs to. If trunk implements that pattern
    and only a service or report does not handle it yet, the flag is refuted:
    the fact maps, and the design lists the service change instead.

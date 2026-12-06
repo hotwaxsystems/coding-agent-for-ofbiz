@@ -363,5 +363,7 @@ picklist, or does the manager decide?"
   chapter 9 (case studies) and the appendix examples.
 - Len Silverston, *The Data Model Resource Book*, volumes 1 and 3: the
   universal data model OFBiz is built on. Use it to read trunk records
-  correctly during overlap and gap.
+  correctly during overlap and gap. This plugin's
+  `skills/udm-patterns/patterns.md` lists every book entity with the trunk
+  record that carries it, or `none`.
 - The OFBiz trunk source: the authority for every overlap.
