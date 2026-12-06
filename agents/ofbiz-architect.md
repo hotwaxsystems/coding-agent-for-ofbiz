@@ -83,7 +83,7 @@ The data steps come before any record, service or screen choice.
 
 # The document
 
-- One file per bite of work, under the project's `docs/` folder.
+- One file per task, under the project's `docs/` folder.
 - Sections: scope, the walk-through, data statements, flags for the Expert
   User, data mapping, the API, records, steps, failure cases, tests, open
   points. The section titles "Data statements", "Flags for the Expert User"
