@@ -11,7 +11,15 @@ ENTITY_TAG = re.compile(r"<(entity|view-entity|extend-entity)\b([^>]*)>(.*?)</\1
 ENTITY_NAME = re.compile(r'entity-name\s*=\s*"([^"]+)"')
 FIELD_NAME = re.compile(r'<field\b[^>]*\bname\s*=\s*"([^"]+)"')
 ALIAS_NAME = re.compile(r'<alias\b[^>]*\bname\s*=\s*"([^"]+)"')
-SHELL_WRITE = re.compile(r"(>>?|\bsed\s+-i|\bperl\s+-[a-z]*i|\btee\b|\bcp\b|\bmv\b|\bpython3?\b|\bcat\s*<<)")
+ENTITY_PATH = r"\S*(entitydef/\S*|entitymodel\S*\.xml)"
+DESIGN_PATH = r"\S*docs/\S*design/\S*\.md"
+RULINGS_PATH = r"\S*data-model-rulings\.json"
+WRITE_INTO = (
+    r">>?\s*['\"]?{path}",
+    r"\btee\s+(-a\s+)?['\"]?{path}",
+    r"\b(sed|perl)\s+(\S+\s+)*-[a-zA-Z]*i\b[^|;&]*{path}",
+    r"\b(cp|mv|install|rsync)\b[^|;&]*\s['\"]?{path}['\"]?\s*($|[|;&])",
+)
 
 
 def deny(reason):
@@ -190,18 +198,20 @@ def check_design_file(tool, tool_input, path):
              "for screens, system interfaces and automated processes (write 'None' when there are none).")
 
 
+def writes_into(command, path):
+    return any(re.search(pattern.format(path=path), command) for pattern in WRITE_INTO)
+
+
 def check_shell(command):
     if command.lstrip().startswith("git "):
         return
-    if not SHELL_WRITE.search(command):
-        return
-    if re.search(r"entitydef/|entitymodel[^\s]*\.xml", command):
+    if writes_into(command, ENTITY_PATH):
         deny("Shell commands may not write OFBiz entity definitions. Use Write or Edit, so the data "
              "model gate can check the change.")
-    if "data-model-rulings.json" in command:
+    if writes_into(command, RULINGS_PATH):
         deny("Shell commands may not write " + RULINGS_FILE + ". The main session records rulings "
              "with Write or Edit.")
-    if re.search(r"docs/\S*design/\S*\.md", command):
+    if writes_into(command, DESIGN_PATH):
         deny("Shell commands may not write design documents. Use Write or Edit, so the design gate "
              "can check for data statements and mappings.")
 

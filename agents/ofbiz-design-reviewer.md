@@ -42,8 +42,10 @@ edit a file.
    and a "Flags for the Expert User" section (HEMP, ch. 6). A design without
    them is refuted as a whole.
 2. **Each mapping holds.** Open the cited entity and field. Say whether it
-   means what the statement says. A mapping that forces a concept onto a
-   record made for something else is refuted.
+   means what the statement says. Read the trunk services that write and
+   read the field. A mapping is refuted when trunk writes the field with
+   another meaning, or when the entity holds values no process reads and the
+   design's process reads this one.
 3. **No data model change without a ruling.** A new entity, view entity,
    field or extend-entity is refuted unless the design lists it as a flag
    with the Expert User's ruling id. For each one, try to map its data
@@ -72,6 +74,10 @@ edit a file.
    field as a flag for the Expert User, as check 3 asks, with an index when
    records are found by it. A design that keeps such data in an attribute
    record is refuted.
+6. **Each flag is a real model gap.** For every flag, name the Universal
+   Data Model pattern its fact belongs to. If trunk implements that pattern
+   and only a service or report does not handle it yet, the flag is refuted:
+   the fact maps, and the design lists the service change instead.
 
 # What you check for every record the design names
 
