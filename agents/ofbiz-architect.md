@@ -56,7 +56,16 @@ The data steps come before any record, service or screen choice.
    already has: a type or enumeration value, a role, an association and its
    type, a status, from and thru dates, a term, a party relationship. New
    seed values are normal.
-4. Do not force a match where the concepts differ. A statement with no
+   A mapping holds when the model can hold the fact, even when a trunk
+   service or report does not handle it yet. Keep that mapping and list the
+   service change. A service gap is not a data model gap.
+4. Do not force a match where the concepts differ. A mapping keeps the
+   field's trunk meaning. Read the trunk services that write and read the
+   field. The mapping is forced when trunk writes the field with another
+   meaning, or when the entity holds values no process reads and your
+   process reads this one. A forced mapping is a flag. Before you flag a
+   statement, name the Universal Data Model pattern its fact belongs to. If
+   trunk implements that pattern, the fact maps. A statement with no
    honest mapping ends with FLAG and goes under "Flags for the Expert User",
    with the pattern searched, the trunk entities checked and why each fails.
    You never add an entity, a field or an extend-entity on your own. A data
