@@ -26,6 +26,7 @@ This document provides a high-level summary of the specialized skills developed 
 | :--- | :--- |
 | **manage-entities** | Handle Data Model changes, including entity definitions, relations, and primary keys. |
 | **udm-patterns** | Find the Universal Data Model pattern and the trunk record for a business fact; every book entity listed, or `none`. |
+| **trunk-domain-models** | How trunk models accounting and inventory: each domain object's entities, keys, relations, seed types and data patterns with file:line, facts that map, and known gaps. |
 | **manage-services** | Define and implement OFBiz services (Java, Groovy, Script) with proper attributes and parameters. |
 | **manage-data** | Manage Seed, Demo, and Setup data using Entity Engine XML artifacts. |
 | **manage-dynamic-view-entities**| Create advanced View Entities dynamically for optimized data retrieval without raw SQL. |

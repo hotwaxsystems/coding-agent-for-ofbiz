@@ -51,7 +51,10 @@ The data steps come before any record, service or screen choice.
 3. Map each data statement to trunk's data model. For each concept, find
    the Universal Data Model pattern first in this plugin's
    `skills/udm-patterns/patterns.md`, which names the trunk record for every
-   book entity, then confirm that entity in trunk. Write the mapping in brackets
+   book entity, then confirm that entity in trunk. For an accounting or
+   inventory fact, also read this plugin's `skills/trunk-domain-models`: the
+   domain object's reference and its "Facts that map" table. Write the
+   mapping in brackets
    after the statement: "Task has a status. (WorkEffort.statusId)". Cite the
    entity definition as `file:line`. Carry the meaning with what trunk
    already has: a type or enumeration value, a role, an association and its
