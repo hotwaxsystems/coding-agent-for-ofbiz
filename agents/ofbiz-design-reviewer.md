@@ -102,6 +102,17 @@ edit a file.
 6. **The design's "why this record" line.** Each record has one, naming the
    trunk service that writes it for this activity and what the earlier
    implementation used. A missing line is a finding.
+7. **The record read whole.** Check the design against trunk at the cited
+   commit, not against what you remember of OFBiz:
+   - A field, entity or seed value that `DATAMODEL_CHANGES.adoc` lists as
+     removed, or that has no trace in the checkout, is refuted unless it is
+     a flag.
+   - The key matches the trunk record that holds the fact. A key reshaped by
+     analogy is refuted.
+   - Every entity in any component whose relation targets the record, and
+     every view-entity that joins it, is named. A missing one is a finding.
+   - A settings table for one third-party service placed in the core data
+     model is refuted.
 
 # What you return
 

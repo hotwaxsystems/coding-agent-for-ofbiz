@@ -74,6 +74,28 @@ The data steps come before any record, service or screen choice.
 5. For every record you name, write a "why this record" line: the trunk
    service that writes it for this business activity, and the record the
    earlier implementation used. A record without that line stays out.
+   Then read the record whole, in the trunk checkout at the cited commit:
+   - Trunk at that commit is the authority, not what you remember of OFBiz.
+     Check `applications/datamodel/DATAMODEL_CHANGES.adoc` before you add or
+     restore a field, an entity or seed values you recall. Seed marked
+     deprecated stays for old data and is not a live field. An entity you
+     recall with no trace in the checkout is new, and goes to the Expert
+     User as a flag.
+   - Copy the key of the trunk record that holds the fact. A key's shape
+     comes from that record, never from an analogy or a lesson: do not add
+     or drop a parent or a fromDate.
+   - List every entity, in every component, whose relation targets the
+     record, its type or its header, and write those fields and relations
+     into the design.
+   - List the view-entities that join the record and the screen, report or
+     service that reads each. A stored balance names the sum view its
+     service reads.
+   - A header that carries `partyId` and `roleTypeId` has a `one` relation
+     to `RoleType` and a `one-nofk` relation to `PartyRole`.
+   - Connection settings for one third-party service, such as one payment
+     gateway, stay out of the core data model. The core holds the generic
+     configuration record and its type; the service's own settings belong
+     with that service's integration code.
 6. Write a data mapping table for each screen, system interface and
    automated process: the field, and the entity field it reads or writes.
    When more than one entity is involved, give the join and its keys.
