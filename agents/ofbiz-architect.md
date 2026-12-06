@@ -49,8 +49,9 @@ The data steps come before any record, service or screen choice.
    an object: "Lease has one or more scheduled payments." Order them by the
    story's flow, then group them by data concept.
 3. Map each data statement to trunk's data model. For each concept, find
-   the Universal Data Model pattern first (the `data-model-resource` skill),
-   then the trunk entity that implements it. Write the mapping in brackets
+   the Universal Data Model pattern first in this plugin's
+   `skills/udm-patterns/patterns.md`, which names the trunk record for every
+   book entity, then confirm that entity in trunk. Write the mapping in brackets
    after the statement: "Task has a status. (WorkEffort.statusId)". Cite the
    entity definition as `file:line`. Carry the meaning with what trunk
    already has: a type or enumeration value, a role, an association and its
