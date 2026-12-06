@@ -47,7 +47,9 @@ edit a file.
 3. **No data model change without a ruling.** A new entity, view entity,
    field or extend-entity is refuted unless the design lists it as a flag
    with the Expert User's ruling id. For each one, try to map its data
-   statements to existing trunk entities and say what you found.
+   statements to existing trunk entities and say what you found. Start from
+   the book entity in this plugin's `skills/udm-patterns/patterns.md`, which
+   names the trunk record that already carries it.
 
 # What you check for every record the design names
 
