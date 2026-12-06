@@ -37,7 +37,7 @@ Apache OFBiz, OFBiz and Apache are trademarks of the Apache Software Foundation.
   that adds an entity, a field or an extend-entity, unless the project's
   `.claude/data-model-rulings.json` records the Expert User's ruling for it.
   Only the main session may write that file.
-- `skills/` holds 44 skills, one per area of OFBiz: entities, services,
+- `skills/` holds 45 skills, one per area of OFBiz: entities, services,
   screens, forms, data, ECAs, Groovy, Java, security, tests and more.
 - `SKILLS_SUMMARY.md` lists every skill and what it covers.
 
