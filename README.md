@@ -22,15 +22,22 @@ Apache OFBiz, OFBiz and Apache are trademarks of the Apache Software Foundation.
   screen outline for each screen from the business process story: who opens
   the screen, their questions in order, and where the page answers them.
 - `agents/ofbiz-architect.md` defines the system architect agent. It turns
-  agreed requirements into a design, with a "why this record" line for each
-  record, traced to trunk's own service.
+  agreed requirements into a design. It writes data statements first and
+  maps each one to trunk's data model, as the HEMP book teaches. A statement
+  with no mapping is a flag for the Expert User, never a new entity.
 - `agents/ofbiz-qa-technician.md` defines the QA technician agent. It derives
   tests from the business process story and checks each "done" claim against
   the records and logs. It never fixes anything.
 - `hooks/model-routing-check.py` blocks a Workflow script whose `agent()`
   calls skip `route()`, and an Agent call with no model or a model the
   routing table does not allow. See `skills/model-routing`.
-- `skills/` holds 43 skills, one per area of OFBiz: entities, services,
+- `hooks/data-model-gate.py` blocks a design document without the sections
+  "Data statements", "Flags for the Expert User" and "Data mapping", or with
+  a data statement that has no mapping and no FLAG. It also blocks any edit
+  that adds an entity, a field or an extend-entity, unless the project's
+  `.claude/data-model-rulings.json` records the Expert User's ruling for it.
+  Only the main session may write that file.
+- `skills/` holds 44 skills, one per area of OFBiz: entities, services,
   screens, forms, data, ECAs, Groovy, Java, security, tests and more.
 - `SKILLS_SUMMARY.md` lists every skill and what it covers.
 
