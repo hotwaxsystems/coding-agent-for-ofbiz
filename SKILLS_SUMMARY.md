@@ -57,6 +57,7 @@ This document provides a high-level summary of the specialized skills developed 
 | **manage-java-events** | Implement OFBiz Events (web boundaries) and route HTTP requests in Java. |
 | **manage-minilang** | Write and maintain MiniLang (XML) logic for service workflows. |
 | **manage-eca** | Orchestrate Event Condition Actions (Service ECA and Entity ECA) for automated flows. |
+| **manage-manufacturing** | Drive trunk manufacturing from plugin code: BOMs, routings, production runs, issue, declare, costs, MRP, disassembly. |
 | **manage-service-groups** | Define and manage aggregate service executions and engine-level groupings. |
 | **manage-controller** | Configure web request mappings, security constraints, and view handlers in `controller.xml`. |
 | **manage-async** | Manage asynchronous execution, scheduled jobs, and the JobSandbox in OFBiz. |
