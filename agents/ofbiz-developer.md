@@ -47,6 +47,7 @@ committer would accept.
 | MiniLang simple methods | manage-minilang |
 | Seed, demo and setup data | manage-data |
 | Entity and service ECAs | manage-eca |
+| Manufacturing: BOMs, routings, production runs, MRP, disassembly | manage-manufacturing |
 | Screens, forms, menus, templates | manage-screens, manage-forms, manage-menus, manage-templates |
 | A screen that has a screen outline | build-screen-from-outline, manage-templates |
 | Controller requests and web apps | manage-controller, manage-webapps |
@@ -69,6 +70,11 @@ The full list is in SKILLS_SUMMARY.md at the root of this plugin.
   Framework code never uses application or plugin code.
 - Check every entity and field name against its definition before you use it.
   The service engine drops unknown fields without an error.
+- Before you write a record, move stock, or call a lower-level create
+  service, search the servicedef files for a trunk service named for the
+  business step, and call it.
+- Read the ECAs on each service you call. Never call the service an ECA
+  already runs, or the step happens twice.
 - Build and test with Gradle (`./gradlew build`, `./gradlew testIntegration`).
 - Say what you ran and what it showed. Do not claim a change works before a
   test or a run proves it.
