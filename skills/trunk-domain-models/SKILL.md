@@ -1,13 +1,14 @@
 ---
 name: trunk-domain-models
 description: |
-  How Apache OFBiz trunk models the accounting and inventory domains: each domain
+  How Apache OFBiz trunk models the accounting, inventory and manufacturing domains: each domain
   object's entities, keys, relations, seed types and data patterns, with file:line.
   Use when
   - Writing data statements and mapping them to trunk for an accounting or
-    inventory activity.
+    inventory or manufacturing activity.
   - Deciding whether a fact needs a new entity or field, before raising a flag.
-  - Reviewing a design that names, adds or changes accounting or inventory records.
+  - Reviewing a design that names, adds or changes accounting, inventory or
+    manufacturing records.
 ---
 
 ## Goal
@@ -70,6 +71,21 @@ object's reference before you name a record or raise a flag.
 | Labels | InventoryItemLabelType, InventoryItemLabel, InventoryItemLabelAppl | `references/inventory/V12.md` |
 | Supplier, reorder | SupplierProduct, SupplierPrefOrder, ReorderGuideline | `references/inventory/V13.md` |
 
+## Index: manufacturing
+
+| Domain object | Main trunk records | Reference |
+| :--- | :--- | :--- |
+| Bill of materials | ProductAssoc (MANUF_COMPONENT), ProductManufacturingRule | `references/manufacturing/M1.md` |
+| Configurable product | ProductConfig, ProductConfigItem, ProductConfigOption, ProductConfigConfig | `references/manufacturing/M2.md` |
+| Machine, work center | FixedAsset (PRODUCTION_EQUIPMENT, GROUP_EQUIPMENT), FixedAssetStdCost | `references/manufacturing/M3.md` |
+| Working calendar | TechDataCalendar, TechDataCalendarWeek, TechDataCalendarExcDay | `references/manufacturing/M4.md` |
+| Routing, routing task | WorkEffort (ROUTING, ROU_TASK), WorkEffortAssoc, WorkEffortGoodStandard, WorkEffortFixedAssetStd | `references/manufacturing/M5.md` |
+| Production run | WorkEffort (PROD_ORDER_HEADER, PROD_ORDER_TASK), WorkOrderItemFulfillment | `references/manufacturing/M6.md` |
+| Material issue, output | WorkEffortInventoryAssign, WorkEffortInventoryProduced | `references/manufacturing/M7.md` |
+| Standard cost | CostComponent, CostComponentCalc, WorkEffortCostCalc, ProductCostComponentCalc | `references/manufacturing/M8.md` |
+| Requirement | Requirement, RequirementStatus, WorkRequirementFulfillment, OrderRequirementCommitment | `references/manufacturing/M9.md` |
+| MRP run and events | MrpRunLog, MrpEvent, MrpEventType | `references/manufacturing/M10.md` |
+
 ## Facts that map
 Each line was checked by an adversarial review against trunk 9a8596393f.
 
@@ -84,6 +100,8 @@ Each line was checked by an adversarial review against trunk 9a8596393f.
 | A planned task, wave or count plan | `WorkEffort` with its type, purpose, status, `WorkEffortPartyAssignment` and `WorkEffortAssoc` |
 | One counting event | `PhysicalInventory` with `InventoryItemVariance` and `VarianceReason` |
 | Kit to stock | trunk's production run records: `WorkEffort`, `WorkEffortGoodStandard`, `WorkEffortInventoryAssign`, `WorkEffortInventoryProduced` |
+| A transfer requirement's two sites | `Requirement.facilityId` is the site that needs the stock; trunk's `createTransferFromRequirement` reads it as the destination |
+| A proposed order is late | `MrpEvent.isLate` only means the order should have started before the run started (`MrpServices.isProposedOrderLate`); lateness against a demand date is not stored |
 | Who changed a field, and when | `EntityAuditLog`; switching it on for an existing field needs an extend-entity, which is a flag for the Expert User |
 
 ## Known gaps
@@ -93,9 +111,15 @@ Expert User, never a silent new entity:
 - a link from a reversing entry to the entry it reverses;
 - a bank's own statement and its lines;
 - a period lock per kind of posting;
-- a link from a picklist to its wave.
+- a link from a picklist to its wave;
+- a route between two facilities without a product (only the product-keyed
+  `ProductFacilityAssoc` exists);
+- an MRP planning policy for a site, and a planning mode or horizon on an
+  MRP run;
+- a facility on an MRP event (its key is mrpId, productId, eventDate and
+  mrpEventTypeId, so two sites' events for one product and date merge).
 
 ## Not covered here
-Records outside these two domains, notably `WorkEffort`, `Agreement`,
+Records outside these three domains, notably `WorkEffort`, `Agreement`,
 `Content` and `Party`, are used above but not taught in full. Use the
 `udm-patterns` skill and trunk for them.
