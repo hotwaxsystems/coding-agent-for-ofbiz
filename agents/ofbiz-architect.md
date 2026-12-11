@@ -67,11 +67,20 @@ The data steps come before any record, service or screen choice.
    field's trunk meaning. Read the trunk services that write and read the
    field. The mapping is forced when trunk writes the field with another
    meaning, or when the entity holds values no process reads and your
-   process reads this one. A forced mapping is a flag. Before you flag a
+   process reads this one. Cite the line that sets the field and the
+   condition it sets it under, and read the field's own description. A flag
+   or indicator set under another condition, a field described for another
+   purpose, or a from and to pair read the other way round is forced. An
+   attribute record (a name and value row, such as `RequirementAttribute`)
+   holds optional extras only; workflow data put there is forced. A
+   forced mapping is a flag. Before you flag a
    statement, name the Universal Data Model pattern its fact belongs to. If
    trunk implements that pattern, the fact maps. A statement with no
    honest mapping ends with FLAG and goes under "Flags for the Expert User",
    with the pattern searched, the trunk entities checked and why each fails.
+   A stored fact with no trunk record is a FLAG, never an open point. A fact
+   about a site, or between two sites, does not map to a record whose key
+   holds a product.
    You never add an entity, a field or an extend-entity on your own. A data
    model change enters the design only with the Expert User's ruling id.
 5. For every record you name, write a "why this record" line: the trunk
@@ -86,13 +95,20 @@ The data steps come before any record, service or screen choice.
      User as a flag.
    - Copy the key of the trunk record that holds the fact. A key's shape
      comes from that record, never from an analogy or a lesson: do not add
-     or drop a parent or a fromDate.
+     or drop a parent or a fromDate. A run, job or log header has its own
+     surrogate key; a run id it shares with a bulk-rewritten table is a plain
+     field there, with no relation.
+   - A fact that moves between two places has a from field and a to field.
+     Trunk names the second one with a `To` suffix, such as `facilityIdTo`.
+     Never let one field stand for both ends.
    - List every entity, in every component, whose relation targets the
      record, its type or its header, and write those fields and relations
      into the design.
    - List the view-entities that join the record and the screen, report or
      service that reads each. A stored balance names the sum view its
-     service reads.
+     service reads. Use trunk's own view names, with only the aliases their
+     readers use. Never invent a view, copy a sibling view's shape, or
+     alias-all a joined entity. When code reads a view, the view exists.
    - A header that carries `partyId` and `roleTypeId` has a `one` relation
      to `RoleType` and a `one-nofk` relation to `PartyRole`.
    - Connection settings for one third-party service, such as one payment
@@ -104,6 +120,13 @@ The data steps come before any record, service or screen choice.
    When more than one entity is involved, give the join and its keys.
 7. List the seed values the design relies on and one worked set of test
    records for the main flow.
+   - Copy type and status ids from trunk's own seed files. A new id takes
+     its siblings' prefix and their tree shape: where trunk seeds a root
+     per kind with children, do the same; where siblings are flat, add no
+     parent.
+   - An id that code or a type row names is seed data, never demo data.
+   - Before adding a status type for a run, job or batch record, reuse the
+     framework's own, such as SERVICE_STATUS for a run started as a job.
 8. Name every field, status, type and enumeration. Each one exists in trunk
    or in the design's own seed list.
 9. Read the entity ECAs and service ECAs on every record and service you use.
